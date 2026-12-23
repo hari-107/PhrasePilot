@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PhrasePilot · Practice &amp; dictionary</title>
+  <link rel="icon" href="icons/logo.svg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="practice.js"></script>
+</head>
+<body>
+  <header><div class="wrap">
+    <div class="brand"><img src="icons/logo.svg" alt="">PhrasePilot</div>
+    <nav aria-label="Sections">
+      <a href="#practice">Practice</a><a href="#dictionary">Dictionary</a><a href="#settings">Settings</a>
+    </nav>
+    <span class="private"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>On device</span>
+  </div></header>
+  <main class="wrap">
+    <p role="alert" hidden></p>
+    <section id="practice" hidden>
+      <h1>Typing practice</h1>
+      <p>Start typing or pick a sample to try a completion.</p>
+      <div class="pad">
+        <div class="row padhead"><label for="editor"><svg viewBox="0 0 24 24"><path d="M10 4Q9 12 2 13q7 1 8 9 1-8 8-9-7-1-8-9ZM18 2q0 4-4 4 4 0 4 4 0-4 4-4-4 0-4-4Z"/></svg>Practice pad</label><button id="clear">Clear text</button></div>
+        <textarea id="editor" spellcheck="false" placeholder="Type something here…" aria-describedby="keys"></textarea>
+        <div id="keys">
+          <span><kbd>Tab</kbd> Accept</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> Choose</span>
+          <span><kbd>Esc</kbd> Dismiss</span>
+        </div>
+      </div>
+      <div class="samples"><span>Try</span>
+        <button>Can you please ch</button><button>Looking forward to </button><button>proj</button>
+      </div>
+      <div class="note">
+        <h2 id="learn-state">Learn as you type</h2>
+        <p id="explanation"></p>
+        <a href="#dictionary">Open dictionary →</a>
+      </div>
+      <p id="install">Open PhrasePilot from the toolbar to enable suggestions on the current site or all sites.</p>
+    </section>
+    <section id="dictionary" hidden>
+      <h1>Your dictionary</h1>
+      <p>Save a word or phrase to start suggesting it right away.</p>
+      <form id="add">
+        <input id="phrase" aria-label="New word or phrase" placeholder="e.g. Please send the weekly report" maxlength="100" required>
+        <button class="primary">Save phrase</button>
+      </form>
+      <div class="row sectionhead"><h2>Saved</h2><span id="saved-count"></span></div>
+      <div id="saved" class="list"></div>
+      <div class="row sectionhead"><h2>Learned</h2><button id="erase">Clear learned data</button></div>
+      <p>Words and phrases become eligible for suggestions after two uses.</p>
+      <input type="search" id="filter" placeholder="Search learned words and phrases" aria-label="Search learned entries">
+      <div id="learned" class="list"></div>
+      <button id="more" hidden>Show more</button>
+    </section>
+    <section id="settings" hidden>
+      <h1>Settings</h1>
+      <p>Personalize how PhrasePilot works in this browser.</p>
+      <div class="list preferences">
+        <label class="row"><span>Enable PhrasePilot<small>Turn suggestions and learning on or off together.</small></span>
+          <span class="toggle"><input type="checkbox" role="switch" id="enabled"><span></span></span></label>
+        <label class="row"><span>Learn as I type<small>Remember typed words and short phrases on this device.</small></span>
+          <span class="toggle"><input type="checkbox" role="switch" id="learning"><span></span></span></label>
+        <label class="row"><span>Inline suggestions<small>Show the suggested ending in gray after your cursor.</small></span>
+          <span class="toggle"><input type="checkbox" role="switch" id="inline"><span></span></span></label>
+      </div>
+      <h2>Site access</h2>
+      <p>Use the toolbar icon to enable PhrasePilot for a website or all sites.</p>
+      <div class="list" id="sites"></div>
+      <div class="note"><h2>What PhrasePilot remembers</h2>
+        <p>Learning stores words, short phrases, usage counts and dates in this browser. Suggestions can draw on them across enabled sites. PhrasePilot skips recognized sensitive fields, but ordinary messages can also contain private details. Pause learning before typing anything confidential.</p>
+        <a href="#dictionary">Manage your data →</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

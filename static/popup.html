@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><title>PhrasePilot</title>
+  <link rel="stylesheet" href="styles.css"><script defer src="popup.js"></script>
+</head>
+<body class="popup">
+  <header><div class="brand"><img src="icons/logo.svg" alt="">PhrasePilot</div>
+    <label class="toggle"><input type="checkbox" role="switch" id="enabled" aria-label="Enable PhrasePilot"><span></span></label>
+  </header>
+  <main>
+    <section class="site">
+      <strong id="host">This page</strong>
+      <p id="status">Checking site access…</p>
+      <button id="access" class="primary" disabled>Enable on this site</button>
+      <button id="all-access" class="primary secondary" disabled>Enable on all sites</button>
+    </section>
+    <label class="row">
+      <span>Learn as I type</span>
+      <span class="toggle"><input id="learning" type="checkbox" role="switch"><span></span></span>
+    </label>
+    <label class="row">
+      <span>Inline suggestions</span>
+      <span class="toggle"><input id="inline" type="checkbox" role="switch"><span></span></span>
+    </label>
+    <p role="alert" hidden></p>
+    <button class="open" id="open">Practice &amp; dictionary <span aria-hidden="true">↗</span></button>
+  </main>
+</body>
+</html>
